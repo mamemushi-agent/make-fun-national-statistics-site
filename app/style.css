@@ -1,0 +1,151 @@
+/* style.css — Japan by the Numbers.
+   Palette: warm paper, deep indigo ink, vermillion accent.
+   Type: system stacks only — the site loads no font files. */
+
+:root {
+  --paper: #faf7f1;
+  --panel: #ffffff;
+  --ink: #1d2733;
+  --muted: #5c6a76;
+  --indigo: #1f4e79;
+  --vermillion: #c0392b;
+  --line: #e3dccf;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+a { color: var(--indigo); }
+a:hover { color: var(--vermillion); }
+
+/* Header */
+.sitehead {
+  background: var(--indigo);
+  color: #fff;
+  border-bottom: 4px solid var(--vermillion);
+}
+.headrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+.brandmark {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--vermillion); color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px; font-weight: 700;
+}
+.brandtext { font-size: 19px; font-weight: 700; line-height: 1.15; }
+.brandtext small { display: block; font-size: 11.5px; font-weight: 400; opacity: 0.85; letter-spacing: 0.04em; }
+.mainnav { display: flex; gap: 4px; flex-wrap: wrap; }
+.mainnav a {
+  color: #dce8f2; text-decoration: none; font-size: 14.5px;
+  padding: 6px 11px; border-radius: 999px;
+}
+.mainnav a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.mainnav a.current { background: #fff; color: var(--indigo); font-weight: 700; }
+
+/* Pages */
+.hero { padding: 26px 0 6px; }
+.hero h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px; margin: 0 0 8px; color: var(--indigo);
+}
+.lede { font-size: 17px; color: var(--muted); max-width: 46em; margin: 0 0 10px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--indigo);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.card h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.card .big {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px; font-weight: 700; color: var(--ink); margin: 2px 0 6px;
+}
+.card p { margin: 0 0 6px; font-size: 14.5px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+.panel h3 { margin: 0 0 10px; font-size: 19px; color: var(--indigo); }
+.panel p { max-width: 62em; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+
+.source { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+.card .source { margin-top: 2px; }
+
+/* Charts */
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { font-size: 11.5px; fill: var(--muted); }
+.chart .line { fill: none; stroke: var(--vermillion); stroke-width: 2.4; }
+.chart .dot { fill: var(--vermillion); }
+.chart .callout { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.chart .barvalue { font-size: 13px; fill: var(--ink); }
+.chart .donutcenter { font-size: 15px; fill: var(--muted); font-family: Georgia, serif; }
+
+.legend { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.legend li { margin: 3px 0; }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
+
+/* Figure rows */
+.figurerows { border-top: 1px solid var(--line); }
+.figurerow {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.3fr;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  align-items: baseline;
+}
+.fvalue { font-weight: 700; font-variant-numeric: tabular-nums; }
+.fsource { color: var(--muted); font-size: 12.5px; }
+
+.facts { margin: 6px 0; padding-left: 20px; }
+.facts li { margin: 5px 0; }
+
+/* Footer */
+.sitefoot { margin-top: 30px; border-top: 1px solid var(--line); background: #f1ebdf; }
+.sitefoot .wrap { padding-top: 16px; padding-bottom: 22px; font-size: 13.5px; color: var(--muted); }
+.footnav { margin-top: 6px; }
+
+/* Phone layout */
+@media (max-width: 720px) {
+  .split { grid-template-columns: 1fr; }
+  .hero h2 { font-size: 27px; }
+  .card .big { font-size: 26px; }
+  .figurerow { grid-template-columns: 1fr 0.7fr; }
+  .figurerow .fsource { grid-column: 1 / -1; }
+  .headrow { flex-direction: column; align-items: flex-start; }
+  .panel { padding: 14px 14px; }
+}
